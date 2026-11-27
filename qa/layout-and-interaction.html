@@ -1,0 +1,87 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><title>LF V4 / layout & interaction QA</title><style>body{margin:20px;background:#201f1d;color:#eee;font:14px/1.5 system-ui}button{padding:12px 18px;background:#b19777;border:0;color:#211f1d}table{border-collapse:collapse;width:100%;margin-top:12px}td,th{padding:5px 8px;border:1px solid #59534d;text-align:left}iframe{position:absolute;left:-26000px;top:0;border:0}td.fail{color:#efab83}</style><h1>LF / V4 QA</h1><button id="run">Run all layout and scene checks</button><p id="status">Ready</p><table><thead><tr><th>Page / scenario</th><th>Size</th><th>Viewport</th><th>Scroll width</th><th>Problems</th></tr></thead><tbody id="result"></tbody></table><script>
+const pages=["./about/", "./consent/", "./contacts/", "./", "./marketing/", "./privacy/", "./projects/artdeco-geometry/", "./projects/artdeco-private/", "./projects/deep-blue/", "./projects/", "./projects/library-and-study/", "./projects/light-and-scale/", "./projects/open-space/", "./projects/quiet-private/", "./projects/soft-character/", "./services/"], widths=[320,390,768,1080,1440], jobs=pages.flatMap(p=>widths.map(w=>({p,w,h:900})));
+for(const w of [768,1024,1280,1440])jobs.push({p:'./',w,h:700});
+const q=(s,r=document)=>r.querySelector(s),qa=(s,r=document)=>[...r.querySelectorAll(s)];
+let done=0,fail=0,sceneChecks=0;
+const results=q('#result'), status=q('#status');
+function inspect(d){
+ const root=d.documentElement,v=d.defaultView,width=root.clientWidth;
+ const selectors='.container,.hero h1,.hero-actions,.hero-bottom,.hero-nav-row,.hero-caption,.hero-controls,.hero-content,.section-heading h2,.page-banner h1,.story-hero-copy h1,.story-card-image,.story-card-info,.project-image,.story-figure-image,.story-hero-cover-image,.workflow-panel,.workflow-step,.workflow-frame-image,.inspect-toolbar,.inspect-frame,.inspect-image,.stage-thumb,.stage-image,.material-panel,.material-image,.material-tabs,.palette-focus,.service-summary-image,.service-example,.bio-portrait,.portrait-frame,.contact-form,.faq-list,.process-copy,.process-links,.process-result';
+ let overflow=qa(selectors,d).filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&(r.left< -1||r.right>width+1)}).map(e=>(typeof e.className==='string'?e.className:e.tagName));
+ let text=qa('main h1,main h2,main h3,main h4,.workflow-step-text strong,.material-tabs button strong,.palette-swatch span,.inspect-tab strong,.stage-thumb>span,.stage-gallery-top',d).filter(e=>e.clientWidth>0&&e.scrollWidth>e.clientWidth+3&&!e.closest('[hidden]')).map(e=>e.textContent.trim().slice(0,42));
+ const pics=qa('.story-card-image img,.project-photo img,.story-figure-image img,.story-hero-cover-image img,.service-summary-image img,.service-example img,.workflow-frame-image img,.material-image img,.bio-portrait img,.portrait-frame img,.service-photo img,.stage-thumb img,.process-image img',d).filter(i=>i.getBoundingClientRect().width>0);
+ let fit=pics.filter(i=>v.getComputedStyle(i).objectFit!=='contain').map(i=>i.src.split('/').pop());
+ return {width,scroll:root.scrollWidth,issues:[...new Set(overflow.concat(text,fit.map(x=>'fit:'+x)))].slice(0,12)};
+}
+async function exercise(d,job){
+ let issues=[];
+ const add=(label,bad)=>{sceneChecks++;if(bad)issues.push(label)};
+ const hero=q('.hero',d);
+ if(!hero)return issues;
+ const v=d.defaultView;
+ for(const b of qa('[data-slide-to]',d)){
+   b.click();
+   const n=Number(b.dataset.slideTo),expected=d.defaultView.LF_DATA.hero_chapters[n];
+   add('scene '+n+' title',q('#hero-signature',d).textContent!==expected.signature);
+   add('scene '+n+' active image',q('.hero-frame.is-active',d).dataset.slide!==String(n));
+   const a=q('.hero-actions',d).getBoundingClientRect(),bottom=q('.hero-bottom',d).getBoundingClientRect();
+   add('scene '+n+' action overlap',a.bottom-bottom.top>1);
+   const res=inspect(d);add('scene '+n+' overflow',res.scroll>res.width+1);
+ }
+ const studio=q('[data-workflow]',d);
+ for(const b of qa('.inspect-tab',studio)){
+   b.click();const id=b.dataset.inspectTopic;
+   add('inspect '+id+' selected marker',qa('.inspect-marker.is-active',studio).length!==2);
+   add('inspect '+id+' state',studio.dataset.inspect!==id);
+   add('inspect '+id+' copy',!q('[data-inspect-title]',studio).textContent.trim());
+ }
+ for(const mode of ['plan','volume','color']){
+   q('[data-workflow-mode="'+mode+'"]',studio).click();
+   const panel=q('[data-workflow-panel="'+mode+'"]',studio);
+   add('mode '+mode+' visible',panel.hidden);
+   for(const b of qa('[data-stage-example]',panel)){
+     b.click();const i=b.dataset.stageExample;
+     add(mode+' example '+i,qa('[data-stage-picture]',panel).filter(e=>!e.hidden).length!==1||q('[data-stage-picture="'+i+'"]',panel).hidden);
+     const res=inspect(d);add(mode+' '+i+' layout',res.scroll>res.width+1||res.issues.length>0);
+     if(res.issues.length)issues.push(mode+': '+res.issues.join(','));
+   }
+ }
+ const color=q('[data-workflow-panel="color"]',studio);
+ q('[data-color-lens="mono"]',color).click();add('lens mono',!q('[data-stage-gallery]',color).classList.contains('is-mono'));
+ q('[data-color-lens="color"]',color).click();add('lens reset',q('[data-stage-gallery]',color).classList.contains('is-mono'));
+ q('[data-workflow-mode="compare"]',studio).click();
+ for(const b of qa('[data-material-tab]',d)){
+   b.click();
+   const panel=q('[data-material-panel="'+b.dataset.materialTab+'"]',d);
+   add('material '+b.dataset.materialTab,panel.hidden);
+   for(const sw of qa('[data-palette-swatch]',panel)){
+     sw.click();add('swatch '+sw.dataset.colorName,q('[data-palette-name]',panel).textContent!==sw.dataset.colorName);
+   }
+   const res=inspect(d);add('material layout '+b.dataset.materialTab,res.scroll>res.width+1||res.issues.length>0);
+   if(res.issues.length)issues.push('material '+b.dataset.materialTab+': '+res.issues.join(','))
+ }
+ for(const t of qa('.process-tab',d)){
+   t.click();
+   add('process '+t.id,d.getElementById(t.getAttribute('aria-controls')).hidden);
+ }
+ // Restore first tabs to leave the document in a known static configuration.
+ qa('.process-tab',d)[0].click();qa('[data-material-tab]',d)[0].click();qa('[data-slide-to]',d)[0].click();
+ return issues;
+}
+async function check(job){
+ const fr=document.createElement('iframe');fr.width=job.w;fr.height=job.h;fr.src=job.p;
+ let r;
+ try{
+ await new Promise((res,rej)=>{let t=setTimeout(()=>rej(Error('timeout')),12000);fr.onload=()=>{clearTimeout(t);res()};document.body.appendChild(fr)});
+ const d=fr.contentDocument;await Promise.race([d.fonts.ready,new Promise(res=>setTimeout(res,800))]);await new Promise(res=>setTimeout(res,100));
+ r=inspect(d);
+ if(job.p==='./'){const e=await exercise(d,job);r.issues.push(...e);}
+ }catch(err){r={width:0,scroll:0,issues:[String(err)]}}
+ fr.remove();
+ const tr=document.createElement('tr');const ok=r.width===r.scroll&&!r.issues.length;
+ [job.p,job.w+' × '+job.h,r.width,r.scroll,r.issues.join(' / ')||'—'].forEach(t=>{const td=document.createElement('td');td.textContent=t;if(!ok)td.className='fail';tr.append(td)});
+ results.append(tr);done++;if(!ok)fail++;
+ status.textContent='Completed: '+done+' / '+jobs.length+' · flagged: '+fail+' · interactions: '+sceneChecks;
+}
+q('#run').addEventListener('click',async()=>{q('#run').disabled=true;let next=0;async function worker(){while(next<jobs.length){let j=jobs[next++];await check(j)}}await Promise.all([worker(),worker(),worker(),worker()]);status.textContent='DONE: '+done+' / '+jobs.length+' · flagged: '+fail+' · interactions: '+sceneChecks});
+</script></html>

@@ -1,0 +1,610 @@
+{
+  "assets/about/lora-dark.webp": [
+    1200,
+    1563
+  ],
+  "assets/about/lora-light.webp": [
+    1200,
+    1677
+  ],
+  "assets/about/lora-studio.webp": [
+    1200,
+    1559
+  ],
+  "assets/brand/logo-full.png": [
+    900,
+    170
+  ],
+  "assets/brand/logo.png": [
+    900,
+    107
+  ],
+  "assets/hero/hero-01-small.webp": [
+    1000,
+    707
+  ],
+  "assets/hero/hero-01.webp": [
+    2400,
+    1697
+  ],
+  "assets/hero/hero-02-small.webp": [
+    1000,
+    707
+  ],
+  "assets/hero/hero-02.webp": [
+    2400,
+    1697
+  ],
+  "assets/hero/hero-03-small.webp": [
+    1000,
+    707
+  ],
+  "assets/hero/hero-03.webp": [
+    1980,
+    1400
+  ],
+  "assets/portfolio/artdeco-01-thumb.webp": [
+    850,
+    601
+  ],
+  "assets/portfolio/artdeco-01.webp": [
+    1900,
+    1343
+  ],
+  "assets/portfolio/artdeco-02-thumb.webp": [
+    850,
+    601
+  ],
+  "assets/portfolio/artdeco-02.webp": [
+    1900,
+    1343
+  ],
+  "assets/portfolio/artdeco-03-thumb.webp": [
+    850,
+    601
+  ],
+  "assets/portfolio/artdeco-03.webp": [
+    1900,
+    1343
+  ],
+  "assets/portfolio/artdeco-04-thumb.webp": [
+    850,
+    601
+  ],
+  "assets/portfolio/artdeco-04.webp": [
+    1900,
+    1343
+  ],
+  "assets/portfolio/artdeco-05-thumb.webp": [
+    850,
+    601
+  ],
+  "assets/portfolio/artdeco-05.webp": [
+    1900,
+    1343
+  ],
+  "assets/portfolio/artdeco-06-thumb.webp": [
+    850,
+    601
+  ],
+  "assets/portfolio/artdeco-06.webp": [
+    1900,
+    1343
+  ],
+  "assets/portfolio/artdeco-07-thumb.webp": [
+    850,
+    601
+  ],
+  "assets/portfolio/artdeco-07.webp": [
+    1900,
+    1343
+  ],
+  "assets/portfolio/artdeco-08-thumb.webp": [
+    850,
+    601
+  ],
+  "assets/portfolio/artdeco-08.webp": [
+    1900,
+    1343
+  ],
+  "assets/portfolio/artdeco-09-thumb.webp": [
+    850,
+    601
+  ],
+  "assets/portfolio/artdeco-09.webp": [
+    1900,
+    1343
+  ],
+  "assets/portfolio/artdeco-10-thumb.webp": [
+    850,
+    601
+  ],
+  "assets/portfolio/artdeco-10.webp": [
+    1900,
+    1343
+  ],
+  "assets/portfolio/artdeco-11-thumb.webp": [
+    850,
+    601
+  ],
+  "assets/portfolio/artdeco-11.webp": [
+    1900,
+    1343
+  ],
+  "assets/portfolio/artdeco-12-thumb.webp": [
+    850,
+    601
+  ],
+  "assets/portfolio/artdeco-12.webp": [
+    1900,
+    1343
+  ],
+  "assets/portfolio/artdeco-13-thumb.webp": [
+    850,
+    601
+  ],
+  "assets/portfolio/artdeco-13.webp": [
+    1900,
+    1343
+  ],
+  "assets/portfolio/artdeco-14-thumb.webp": [
+    850,
+    601
+  ],
+  "assets/portfolio/artdeco-14.webp": [
+    1900,
+    1344
+  ],
+  "assets/portfolio/artdeco-15-thumb.webp": [
+    850,
+    601
+  ],
+  "assets/portfolio/artdeco-15.webp": [
+    1900,
+    1344
+  ],
+  "assets/portfolio/artdeco-16-thumb.webp": [
+    850,
+    601
+  ],
+  "assets/portfolio/artdeco-16.webp": [
+    1900,
+    1344
+  ],
+  "assets/portfolio/artdeco-17-thumb.webp": [
+    850,
+    601
+  ],
+  "assets/portfolio/artdeco-17.webp": [
+    1900,
+    1343
+  ],
+  "assets/portfolio/artdeco-18-thumb.webp": [
+    850,
+    601
+  ],
+  "assets/portfolio/artdeco-18.webp": [
+    1900,
+    1343
+  ],
+  "assets/portfolio/artdeco-19-thumb.webp": [
+    850,
+    601
+  ],
+  "assets/portfolio/artdeco-19.webp": [
+    1900,
+    1343
+  ],
+  "assets/portfolio/artdeco-20-thumb.webp": [
+    850,
+    601
+  ],
+  "assets/portfolio/artdeco-20.webp": [
+    1900,
+    1343
+  ],
+  "assets/portfolio/modern-01-thumb.webp": [
+    850,
+    601
+  ],
+  "assets/portfolio/modern-01.webp": [
+    1900,
+    1344
+  ],
+  "assets/portfolio/modern-02-thumb.webp": [
+    850,
+    601
+  ],
+  "assets/portfolio/modern-02.webp": [
+    1900,
+    1343
+  ],
+  "assets/portfolio/modern-03-thumb.webp": [
+    850,
+    601
+  ],
+  "assets/portfolio/modern-03.webp": [
+    1900,
+    1343
+  ],
+  "assets/portfolio/modern-04-thumb.webp": [
+    850,
+    601
+  ],
+  "assets/portfolio/modern-04.webp": [
+    1900,
+    1343
+  ],
+  "assets/portfolio/modern-05-thumb.webp": [
+    850,
+    601
+  ],
+  "assets/portfolio/modern-05.webp": [
+    1900,
+    1343
+  ],
+  "assets/portfolio/modern-06-thumb.webp": [
+    850,
+    601
+  ],
+  "assets/portfolio/modern-06.webp": [
+    1900,
+    1343
+  ],
+  "assets/portfolio/modern-07-thumb.webp": [
+    850,
+    601
+  ],
+  "assets/portfolio/modern-07.webp": [
+    1900,
+    1343
+  ],
+  "assets/portfolio/modern-08-thumb.webp": [
+    850,
+    595
+  ],
+  "assets/portfolio/modern-08.webp": [
+    1900,
+    1330
+  ],
+  "assets/portfolio/modern-09-thumb.webp": [
+    850,
+    595
+  ],
+  "assets/portfolio/modern-09.webp": [
+    1900,
+    1330
+  ],
+  "assets/portfolio/modern-10-thumb.webp": [
+    850,
+    595
+  ],
+  "assets/portfolio/modern-10.webp": [
+    1900,
+    1330
+  ],
+  "assets/portfolio/modern-11-thumb.webp": [
+    850,
+    595
+  ],
+  "assets/portfolio/modern-11.webp": [
+    1900,
+    1330
+  ],
+  "assets/portfolio/modern-12-thumb.webp": [
+    850,
+    595
+  ],
+  "assets/portfolio/modern-12.webp": [
+    1900,
+    1330
+  ],
+  "assets/portfolio/modern-13-thumb.webp": [
+    850,
+    595
+  ],
+  "assets/portfolio/modern-13.webp": [
+    1900,
+    1330
+  ],
+  "assets/portfolio/modern-14-thumb.webp": [
+    850,
+    595
+  ],
+  "assets/portfolio/modern-14.webp": [
+    1900,
+    1330
+  ],
+  "assets/portfolio/modern-15-thumb.webp": [
+    850,
+    595
+  ],
+  "assets/portfolio/modern-15.webp": [
+    1900,
+    1330
+  ],
+  "assets/portfolio/modern-16-thumb.webp": [
+    850,
+    595
+  ],
+  "assets/portfolio/modern-16.webp": [
+    1900,
+    1330
+  ],
+  "assets/portfolio/modern-17-thumb.webp": [
+    850,
+    601
+  ],
+  "assets/portfolio/modern-17.webp": [
+    1900,
+    1344
+  ],
+  "assets/portfolio/modern-18-thumb.webp": [
+    850,
+    601
+  ],
+  "assets/portfolio/modern-18.webp": [
+    1900,
+    1344
+  ],
+  "assets/portfolio/modern-19-thumb.webp": [
+    850,
+    601
+  ],
+  "assets/portfolio/modern-19.webp": [
+    1900,
+    1344
+  ],
+  "assets/portfolio/modern-20-thumb.webp": [
+    850,
+    601
+  ],
+  "assets/portfolio/modern-20.webp": [
+    1900,
+    1344
+  ],
+  "assets/services/audit-01-thumb.webp": [
+    620,
+    496
+  ],
+  "assets/services/audit-01.webp": [
+    1402,
+    1122
+  ],
+  "assets/services/audit.webp": [
+    1200,
+    960
+  ],
+  "assets/services/consult-offline-01-thumb.webp": [
+    620,
+    413
+  ],
+  "assets/services/consult-offline-01.webp": [
+    1536,
+    1024
+  ],
+  "assets/services/consult-offline.webp": [
+    941,
+    1672
+  ],
+  "assets/services/consult-online.webp": [
+    1200,
+    960
+  ],
+  "assets/services/estimate-01-thumb.webp": [
+    620,
+    380
+  ],
+  "assets/services/estimate-01.webp": [
+    1602,
+    982
+  ],
+  "assets/services/estimate.webp": [
+    1200,
+    960
+  ],
+  "assets/services/full-01-thumb.webp": [
+    620,
+    496
+  ],
+  "assets/services/full-01.webp": [
+    1800,
+    1440
+  ],
+  "assets/services/full-02-thumb.webp": [
+    620,
+    496
+  ],
+  "assets/services/full-02.webp": [
+    1800,
+    1440
+  ],
+  "assets/services/full-03-thumb.webp": [
+    620,
+    496
+  ],
+  "assets/services/full-03.webp": [
+    1800,
+    1440
+  ],
+  "assets/services/full-04-thumb.webp": [
+    620,
+    496
+  ],
+  "assets/services/full-04.webp": [
+    1800,
+    1440
+  ],
+  "assets/services/full-05-thumb.webp": [
+    620,
+    496
+  ],
+  "assets/services/full-05.webp": [
+    1800,
+    1440
+  ],
+  "assets/services/full.webp": [
+    1200,
+    849
+  ],
+  "assets/services/planning-01-thumb.webp": [
+    620,
+    437
+  ],
+  "assets/services/planning-01.webp": [
+    1800,
+    1268
+  ],
+  "assets/services/planning-02-thumb.webp": [
+    620,
+    437
+  ],
+  "assets/services/planning-02.webp": [
+    1800,
+    1268
+  ],
+  "assets/services/planning-03-thumb.webp": [
+    620,
+    437
+  ],
+  "assets/services/planning-03.webp": [
+    1800,
+    1268
+  ],
+  "assets/services/planning-04-thumb.webp": [
+    620,
+    437
+  ],
+  "assets/services/planning-04.webp": [
+    1800,
+    1268
+  ],
+  "assets/services/planning-05-thumb.webp": [
+    620,
+    437
+  ],
+  "assets/services/planning-05.webp": [
+    1800,
+    1268
+  ],
+  "assets/services/planning-06-thumb.webp": [
+    620,
+    437
+  ],
+  "assets/services/planning-06.webp": [
+    1800,
+    1268
+  ],
+  "assets/services/planning.webp": [
+    1200,
+    1200
+  ],
+  "assets/services/planning3d-01-thumb.webp": [
+    620,
+    466
+  ],
+  "assets/services/planning3d-01.webp": [
+    1447,
+    1087
+  ],
+  "assets/services/planning3d-02-thumb.webp": [
+    620,
+    464
+  ],
+  "assets/services/planning3d-02.webp": [
+    1450,
+    1085
+  ],
+  "assets/services/planning3d-03-thumb.webp": [
+    620,
+    467
+  ],
+  "assets/services/planning3d-03.webp": [
+    1445,
+    1088
+  ],
+  "assets/services/planning3d-04-thumb.webp": [
+    620,
+    466
+  ],
+  "assets/services/planning3d-04.webp": [
+    1447,
+    1087
+  ],
+  "assets/services/planning3d.webp": [
+    1200,
+    900
+  ],
+  "assets/services/procurement-01-thumb.webp": [
+    620,
+    496
+  ],
+  "assets/services/procurement-01.webp": [
+    1402,
+    1122
+  ],
+  "assets/services/procurement-02-thumb.webp": [
+    620,
+    496
+  ],
+  "assets/services/procurement-02.webp": [
+    1402,
+    1122
+  ],
+  "assets/services/procurement-03-thumb.webp": [
+    620,
+    496
+  ],
+  "assets/services/procurement-03.webp": [
+    1402,
+    1122
+  ],
+  "assets/services/procurement-04-thumb.webp": [
+    620,
+    496
+  ],
+  "assets/services/procurement-04.webp": [
+    1402,
+    1122
+  ],
+  "assets/services/procurement-05-thumb.webp": [
+    620,
+    496
+  ],
+  "assets/services/procurement-05.webp": [
+    1402,
+    1122
+  ],
+  "assets/services/procurement-06-thumb.webp": [
+    620,
+    496
+  ],
+  "assets/services/procurement-06.webp": [
+    1402,
+    1122
+  ],
+  "assets/services/procurement.webp": [
+    1200,
+    1200
+  ],
+  "assets/services/supervision.webp": [
+    1200,
+    675
+  ],
+  "assets/services/technical.webp": [
+    1200,
+    1200
+  ],
+  "assets/services/urgent.webp": [
+    1200,
+    750
+  ],
+  "assets/services/visualization.webp": [
+    1200,
+    848
+  ],
+  "assets/video/poster.webp": [
+    1280,
+    720
+  ]
+}
